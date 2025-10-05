@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Frame: Who Messed Up the Magnetic Field?</title>
+
+    <style>
+        /* Import an amicable font for children */
+        @import url('https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap');
+        
+        :root {
+            /* Color palette adjusted for the space/solar theme */
+            --color-primario: #FF6F61;    /* Coral Red/Fire - Buttons, headers */
+            --color-secundario: #4ECDC4;  /* Turquoise/Sky - Borders */
+            --color-acento: #FFE66D;      /* Bright Yellow/Sun - Accents, video frame */
+            --color-fondo-claro: #F7FFF7; /* Soft White - Page background */
+            --color-texto-oscuro: #333333; /* Dark Gray - Main text */
+            --color-espacial: #1a1a2e; /* Dark Blue for contrast in the index and header */
+            
+            /* Amicable font */
+            --fuente-infantil: 'Balsamiq Sans', 'Comic Sans MS', sans-serif;
+        }
+
+        /* Apply font and background color to the entire body */
+        body {
+            font-family: var(--fuente-infantil);
+            background-color: var(--color-fondo-claro);
+            color: var(--color-texto-oscuro);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            color: var(--color-primario);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        /* 2. HEADER and Navigation */
+        .cabecera-principal {
+            background-color: var(--color-espacial);
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cabecera-principal h1 {
+            margin: 0;
+            color: var(--color-acento);
+            font-size: 1.8em;
+        }
+
+        .menu-navegacion ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .menu-navegacion li a {
+            text-decoration: none;
+            color: white;
+            padding: 10px 15px;
+            margin-left: 10px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .menu-navegacion li a:hover {
+            background-color: var(--color-primario);
+            color: white;
+        }
+
+        /* 3. MAIN CONTENT - Card Design */
+        .contenido-libro {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        /* General style for book sections (articles) */
+        .trozo-animado, .tarjeta-libro {
+            background-color: white;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 20px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+            border: 3px solid var(--color-secundario);
+        }
+
+        /* Book text */
+        .texto-narracion p {
+            font-size: 1.25em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .pregunta-interactiva {
+            font-weight: bold;
+            color: var(--color-primario);
+            padding: 10px;
+            background-color: #FFEEF4;
+            border-left: 5px solid var(--color-primario);
+            font-style: normal;
+        }
+
+        /* 4. VIDEOS (Adjustment for the <video> tag) */
+        .video-ilustrativo {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .video-ilustrativo video { 
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            border-radius: 10px;
+            border: 5px solid var(--color-acento);
+        }
+
+        /* 5. BUTTONS AND CALLS TO ACTION */
+        .boton-siguiente,
+        .boton-grande {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            padding: 15px 30px;
+            background-color: var(--color-primario);
+            color: white;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, background-color 0.2s;
+            text-align: center;
+        }
+
+        .boton-siguiente:hover,
+        .boton-grande:hover {
+            background-color: #FF8F82;
+            transform: translateY(-2px);
+        }
+        
+        /* 7. BOOK INDEX SECTION STYLES */
+        #indice-libros {
+            background-color: var(--color-espacial);
+            color: white;
+            padding-bottom: 50px;
+        }
+        #indice-libros h2 {
+             color: var(--color-acento);
+             padding-top: 30px;
+        }
+        #indice-libros p {
+            color: #ccc;
+        }
+
+        .contenedor-libros {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .tarjeta-libro {
+            text-align: center;
+            padding: 15px;
+            background-color: white;
+            border: 3px solid var(--color-acento);
+            transition: transform 0.3s;
+        }
+
+        .tarjeta-libro:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tarjeta-libro img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 3px solid var(--color-secundario);
+        }
+        
+        .tarjeta-libro h3 {
+            color: var(--color-texto-oscuro);
+        }
+
+        .tarjeta-proximamente {
+            background-color: #333333;
+            border: 3px dashed #999;
+            color: #DDD;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 350px;
+        }
+        
+        .tarjeta-proximamente h4 {
+            color: white;
+            font-size: 1.5em;
+        }
+
+        /* 6. FOOTER */
+        .pie-pagina {
+            background-color: var(--color-texto-oscuro);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 0;
+            font-size: 0.9em;
+        }
+
+        .pie-pagina a {
+            color: var(--color-acento);
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .pie-pagina a:hover {
+            text-decoration: underline;
+        }
+
+        /* Media Query for mobile: Adjustments for small screens */
+        @media (max-width: 600px) {
+            .cabecera-principal {
+                flex-direction: column;
+                text-align: center;
+            }
+            .menu-navegacion ul {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 10px;
+            }
+            .menu-navegacion li {
+                margin: 5px 0;
+            }
+            .video-ilustrativo video {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="cabecera-principal">
+        <div class="logo">
+            <h1>🌟 Space Frame: Space Adventures 🌟</h1>
+        </div>
+        <nav class="menu-navegacion">
+            <ul>
+                <li><a href="#inicio">Home</a></li>
+                <li><a href="#indice-libros">📚 More Adventures</a></li>
+                <li><a href="#contacto">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenido-libro" id="inicio">
+        <section class="portada-libro">
+            <h2>🎉 Welcome to: **Who Messed Up the Magnetic Field?**! 🎉</h2>
+            <p class="introduccion">Get ready to meet the Sun's dragons and their space adventure!</p>
+        </section>
+        
+        <hr>
+
+        <article id="escena-1" class="trozo-animado">
+            <h3>☀️ Scene 1: A Sun of Dragons and Fire</h3>
+            <div class="texto-narracion">
+                <p>High up in the sky lives the **Sun**, a great golden cave full of energy, light... and fire dragons! These dragons are called **CME**, and when they get excited, they shoot huge streams of fire and light into space.</p>
+                <p class="pregunta-interactiva">🤔 Can you imagine what a dragon made of pure fire looks like?</p>
+            </div>
+            <div class="video-ilustrativo">
+                <h4>Animated Video for Scene 1</h4>
+                <video 
+                    width="560" 
+                    height="315" 
+                    src="videos/1.mp4"  
+                    title="Educational Animation: The Sun and the CME Dragons" 
+                    controls 
+                    preload="metadata">
+                    Your browser does not support the video element.
+                </video>
+            </div>
+            <a href="#escena-2" class="boton-siguiente">Next! ➡️</a>
+        </article>
+
+        <hr>
+        
+        <article id="escena-2" class="trozo-animado">
+            <h3>🔥 Scene 2: Playing with Flares</h3>
+             <div class="texto-narracion">
+                <p>The Sun's dragons are mischievous. They love to play and release flares of energy. Sometimes, accidentally, one of those flares turns into a **Coronal Mass Ejection, or CME**.</p>
+                <p class="pregunta-interactiva">🔥 What name would you give a very naughty fire dragon?</p>
+            </div>
+            <div class="video-ilustrativo">
+                <h4>Animated Video for Scene 2</h4>
+                <video 
+                    width="560" 
+                    height="315" 
+                    src="videos/2.mp4"  
+                    title="Educational Animation: The CME Dragons" 
+                    controls 
+                    preload="metadata">
+                    Your browser does not support the video element.
+                </video>
+            </div>
+             <a href="#escena-3" class="boton-siguiente">Next! ➡️</a>
+        </article>
+
+        <hr>
+        
+        <article id="escena-3" class="trozo-animado">
+            <h3>🚀 Scene 3: Solar Spark's Flight</h3>
+             <div class="texto-narracion">
+                <p>One day, a dragon named **Solar Spark** launches such a strong flare that it flies all the way to Earth! It doesn't mean to... the solar wind pushes it without it realizing.</p>
+                <p class="pregunta-interactiva">🌬️ If you could travel through space, where would you go first?</p>
+            </div>
+            <div class="video-ilustrativo">
+                <h4>Animated Video for Scene 3</h4>
+                <video 
+                    width="560" 
+                    height="315" 
+                    src="videos/3.mp4"  
+                    title="Educational Animation: Solar Spark Flies" 
+                    controls 
+                    preload="metadata">
+                    Your browser does-not support the video element.
+                </video>
+            </div>
+             <a href="#escena-4" class="boton-siguiente">Next! ➡️</a>
+        </article>
+
+        <hr>
+
+        <article id="escena-4" class="trozo-animado">
+            <h3>🛰️ Scene 4: The Signal Mess</h3>
+             <div class="texto-narracion">
+                <p>As it travels, Solar Spark passes near the **satélites** and the signals get confused. Calls drop, GPS gets lost... and cell phones don't even know where they are!</p>
+                <p class="pregunta-interactiva">📡 Oh no! How can we warn the satellites that Spark is coming?</p>
+            </div>
+            <div class="video-ilustrativo">
+                <h4>Animated Video for Scene 4</h4>
+                <video 
+                    width="560" 
+                    height="315" 
+                    src="videos/4.mp4"  
+                    title="Educational Animation: Spark Messes up Satellites" 
+                    controls 
+                    preload="metadata">
+                    Your browser does not support the video element.
+                </video>
+            </div>
+             <a href="#escena-5" class="boton-siguiente">Next! ➡️</a>
+        </article>
+        
+        <hr>
+
+        <article id="escena-5" class="trozo-animado">
+            <h3>🌈 Scene 5: The Magic of the Auroras</h3>
+             <div class="texto-narracion">
+                <p>When the dragon arrives, its energy touches the sky and creates beautiful lights: the **aurora borealis**! The sky paints itself green, pink, and violet, as if the dragons were dancing among the stars.</p>
+                <p class="pregunta-interactiva">✨ What color would you paint the sky if you were an aurora?</p>
+            </div>
+            <div class="video-ilustrativo">
+                <h4>Animated Video for Scene 5</h4>
+                <video 
+                    width="560" 
+                    height="315" 
+                    src="videos/5.mp4"  
+                    title="Educational Animation: The Auroras" 
+                    controls 
+                    preload="metadata">
+                    Your browser does not support the video element.
+                </video>
+            </div>
+             <a href="#escena-6" class="boton-siguiente">Next! ➡️</a>
+        </article>
+        
+        <hr>
+
+        <article id="escena-6" class="trozo-animado">
+            <h3>✅ Scene 6: Learning to Use Energy Carefully</h3>
+             <div class="texto-narracion">
+                <p>**Solar Spark** learns that its energy is powerful and that it must use it carefully. Since then, when the Sun shines strongest, scientists watch its dragons closely... Because **space weather** can affect our technology, but it also gives us the magic of the auroras!</p>
+                <p class="pregunta-interactiva">💡 What important things did you learn about the Sun and its dragons?</p>
+            </div>
+            <div class="video-ilustrativo">
+                <h4>Animated Video for Scene 6 (Final)</h4>
+                <video 
+                    width="560" 
+                    height="315" 
+                    src="videos/6.mp4"  
+                    title="Educational Animation: Moral and Farewell" 
+                    controls 
+                    preload="metadata">
+                    Your browser does not support the video element.
+                </video>
+            </div>
+             <a href="#indice-libros" class="boton-grande">View All Adventures! 📚</a>
+        </article>
+
+        <section class="final-libro" style="text-align: center;">
+             <p>End of this Great Adventure! Thanks for reading! 🥳</p>
+        </section>
+        
+        <hr>
+
+    </main>
+    
+    <section class="contenido-libro" id="indice-libros">
+        <h2>📚 Our Space Frame Learning Adventures! 📚</h2>
+        <p style="text-align: center; font-size: 1.1em; color: white;">Discover the stories you can read with video animation.</p>
+
+        <div class="contenedor-libros">
+            
+            <a href="#escena-1" class="tarjeta-libro" style="text-decoration: none;">
+                <img src="videos/WhatsApp Image 2025-10-04 at 6.57.16 PM.jpeg" alt="Book cover for Who Messed Up the Magnetic Field?">
+                <h3>Who Messed Up the Magnetic Field?</h3>
+                <p style="color: var(--color-primario); font-weight: bold;">READ NOW! 🎉</p>
+            </a>
+
+            <div class="tarjeta-proximamente">
+                <h4>More adventures coming soon!</h4>
+                <p style="font-size: 3em;">⏳</p>
+                <p>The next book will be here shortly. Get ready!</p>
+            </div>
+            
+        </div>
+    </section>
+    
+    <footer class="pie-pagina" id="contacto">
+        <p>&copy; 2025 **Space Frame**. | Created with ❤️ for little explorers.</p>
+        <div class="enlaces-utiles">
+            <a href="#">Privacy Policy</a> | 
+            <a href="#">Help</a>
+        </div>
+    </footer>
+
+</body>
+</html>
